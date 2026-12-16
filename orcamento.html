@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitar Orçamento &amp; Encontre Revenda — Ideia Glass</title>
+  <meta name="description" content="Solicite orçamento de box ou porta de vidro Ideia Glass: atendimento direcionado para Consumidor Final, Arquitetos e Vidraceiros/Distribuidores." />
+  <meta name="theme-color" content="#0e1012" />
+  <link rel="icon" href="img/logo-ideia-glass.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Ideia Glass — Página inicial">
+        <img src="img/logo-ideia-glass.jpg" alt="Logotipo Ideia Glass" width="66" height="66" class="brand-mark" />
+        <span class="brand-copy">
+          <strong>Ideia Glass</strong>
+          <small>Engenharia em Vidro &amp; Design</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="simulador.html">Qual Box Escolher?</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="manuais.html">Manuais</a>
+        <a href="espaco-lapidar.html">Espaço Lapidar</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="orcamento.html" class="btn btn-brand btn-sm header-cta" aria-current="page">Solicitar Orçamento</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html">Catálogo Completo</a>
+        <a href="simulador.html">Qual Box Escolher?</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="manuais.html">Manuais Técnicos</a>
+        <a href="espaco-lapidar.html">Espaço Lapidar</a>
+        <a href="orcamento.html" class="btn btn-brand" aria-current="page">Solicitar Orçamento</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="page-hero surface-dark">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Navegação estrutural">
+          <a href="index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Orçamento &amp; Revendas</span>
+        </nav>
+        <p class="eyebrow">Atendimento Segmentado em 3 Trilhas</p>
+        <h1 class="hero-title" style="max-width: 24ch;">
+          Solicite seu <span>orçamento</span> ou encontre uma revenda.
+        </h1>
+        <p class="hero-lead" style="margin-bottom: 0;">
+          Escolha abaixo se você é Consumidor Final, Arquiteto ou Vidraceiro/Distribuidor para ser
+          atendido pelo canal exato sem burocracia.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container quote-grid">
+        <div>
+          <p class="eyebrow">Como Funciona</p>
+          <h2 class="section-title">Fluxo claro desde o primeiro clique.</h2>
+
+          <div class="notice-box" id="quotePolicyNotice">
+            Transparência no atendimento: a Ideia Glass é fabricante dos kits e ferragens (não
+            realiza instalação direta). Para consumidores finais, conectamos seu pedido às
+            vidraçarias credenciadas mais próximas da sua região.
+          </div>
+
+          <p class="section-desc" style="font-size: 0.9rem;">
+            Ainda em dúvida sobre qual modelo cabe no seu banheiro?
+            <a href="simulador.html" style="text-decoration: underline; font-weight: 700; color: var(--fg-primary);">Use o Assistente de 3 Passos</a>
+            ou ligue para nossa central na Bela Vista:
+            <strong><a href="tel:+551130169300">(11) 3016-9300</a></strong>.
+          </p>
+        </div>
+
+        <form class="quote-form" id="quoteForm" novalidate>
+          <div class="profile-switch" role="tablist" aria-label="Tipo de solicitante">
+            <button type="button" class="profile-btn is-active" data-profile="consumidor" role="tab" aria-selected="true">
+              Consumidor Final
+            </button>
+            <button type="button" class="profile-btn" data-profile="arquiteto" role="tab" aria-selected="false">
+              Arquiteto / Obra
+            </button>
+            <button type="button" class="profile-btn" data-profile="vidraceiro" role="tab" aria-selected="false">
+              Vidraceiro / B2B
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="qName">Nome completo *</label>
+              <input type="text" id="qName" name="qName" autocomplete="name" placeholder="Ex.: Mariana Oliveira" aria-describedby="errName" required />
+              <span class="field-error" id="errName" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="qPhone">WhatsApp / Telefone *</label>
+              <input type="tel" id="qPhone" name="qPhone" autocomplete="tel" placeholder="(11) 99999-9999" aria-describedby="errPhone" required />
+              <span class="field-error" id="errPhone" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="qCity">Cidade e Estado *</label>
+              <input type="text" id="qCity" name="qCity" placeholder="Ex.: São Paulo - SP" aria-describedby="errCity" required />
+              <span class="field-error" id="errCity" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="qModel">Linha de interesse</label>
+              <select id="qModel" name="qModel"></select>
+            </div>
+
+            <div class="field field--full" id="qCompanyWrap" hidden>
+              <label for="qCompany" id="qCompanyLabel">Escritório / Vidraçaria / CNPJ (opcional)</label>
+              <input type="text" id="qCompany" name="qCompany" placeholder="Nome da empresa ou escritório" />
+            </div>
+
+            <div class="field field--full">
+              <label for="qNotes">Medidas aproximadas, acabamento ou observações</label>
+              <textarea id="qNotes" name="qNotes" placeholder="Ex.: Vão de 1,40m frontal, acabamento Preto Fosco, reforma prevista para próximo mês..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-brand btn-full" id="quoteSubmitBtn">
+            Encontrar Revenda e Solicitar Orçamento
+          </button>
+
+          <div class="quote-success" id="quoteSuccess" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer surface-dark">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <p>© 2026 Ideia Glass · Rua 13 de Maio, 911 — Bela Vista, SP · Central: (11) 3016-9300</p>
+        <a href="auditoria-ux.html" class="audit-pill-link">Ver Diagnóstico UX →</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

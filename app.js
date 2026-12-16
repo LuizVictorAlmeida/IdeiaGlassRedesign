@@ -1,22 +1,25 @@
 /* ==========================================================================
-   IDEIA GLASS — INTERACTIVE APPLICATION LOGIC
-   Implements: Live Finish Swatcher, 3-Persona Router, Multi-Facet Catalog,
-   Product Technical Modal, Side-by-Side Comparator, 3-Step Bathroom Finder,
-   Searchable Manuals Hub & Validated 3-Track Orçamento Form.
+   IDEIA GLASS — MULTI-PAGE INTERACTIVE APPLICATION ENGINE
+   Works seamlessly across index.html, catalogo.html, simulador.html,
+   profissionais.html, manuais.html, espaco-lapidar.html & orcamento.html
+   with URL query state (?cat=, ?perfil=, ?modelo=, ?assunto=).
    ========================================================================== */
 
 (() => {
   const DATA = window.IDEIA_DATA;
   if (!DATA) return;
 
+  const params = new URLSearchParams(window.location.search);
+
   const state = {
-    category: "todos",
-    opening: "todos",
-    finish: "todos",
+    category: params.get("cat") || "todos",
+    opening: params.get("abertura") || "todos",
+    finish: params.get("cor") || "todos",
     query: "",
     compareIds: [],
     finder: { space: "pequeno", priority: "espaco", finish: "preto" },
-    quoteProfile: "consumidor",
+    manualCat: "todos",
+    quoteProfile: params.get("perfil") || "consumidor",
     lastFocusedEl: null
   };
 
@@ -24,9 +27,9 @@
     initMobileMenu();
     initHeroSwatcher();
     initPersonaRouter();
+    initHomeFeatured();
     initCatalog();
     initFinder();
-    initProfessionalsRouting();
     initManuals();
     initQuoteForm();
     initModals();
@@ -54,7 +57,7 @@
     });
   }
 
-  /* 2. Hero Interactive Finish Swatcher */
+  /* 2. Hero Interactive Finish Swatcher (Home) */
   function initHeroSwatcher() {
     const group = document.getElementById("heroSwatchGroup");
     const img = document.getElementById("heroPreviewImg");
@@ -89,38 +92,38 @@
     });
   }
 
-  /* 3. Persona Router Strip */
+  /* 3. Persona Router Strip (Home -> Dedicated Pages) */
   function initPersonaRouter() {
-    const configs = {
-      consumidor: {
-        title: "Vai reformar ou construir? Escolha o box certo sem dúvida.",
-        desc: "A Ideia Glass fabrica os kits e ferragens de alto padrão e conecta você a uma vidraçaria parceira credenciada na sua região para medição e instalação.",
-        ctaText: "Usar Recomendador de Box →",
-        ctaHref: "#simulador"
-      },
-      arquiteto: {
-        title: "Especifique ferragens que acompanham os metais do seu projeto.",
-        desc: "Compare até 10 acabamentos, acesse manuais técnicos de folga de vidro e agende visita guiada com seu cliente no Espaço Lapidar (Bela Vista, SP).",
-        ctaText: "Ver Portal Arquiteto Ideal →",
-        ctaHref: "#profissionais"
-      },
-      vidraceiro: {
-        title: "Mais margem, padronização de estoque e indicação de clientes.",
-        desc: "Participe do programa Vidraceiro Ideal ou fale com nossa equipe de distribuição para ter acesso a lançamentos patenteados, reposição e treinamentos.",
-        ctaText: "Acessar Portal B2B & Manuais →",
-        ctaHref: "#profissionais"
-      }
-    };
-
     const tabs = document.querySelectorAll(".persona-tab");
     const title = document.getElementById("personaTitle");
     const desc = document.getElementById("personaDesc");
     const cta = document.getElementById("personaCta");
+    if (!tabs.length || !title || !cta) return;
+
+    const configs = {
+      consumidor: {
+        title: "Vai reformar ou construir? Escolha o box certo sem dúvida.",
+        desc: "A Ideia Glass fabrica os kits e ferragens de alto padrão e conecta você a uma vidraçaria parceira credenciada na sua região para medição e instalação.",
+        ctaText: "Abrir Assistente de Box Ideal →",
+        ctaHref: "simulador.html"
+      },
+      arquiteto: {
+        title: "Especifique ferragens que acompanham os metais do seu projeto.",
+        desc: "Compare até 10 acabamentos, acesse manuais técnicos de folga de vidro e agende visita guiada com seu cliente no Espaço Lapidar (Bela Vista, SP).",
+        ctaText: "Ir ao Portal Arquiteto Ideal →",
+        ctaHref: "profissionais.html#arquiteto"
+      },
+      vidraceiro: {
+        title: "Mais margem, padronização de estoque e indicação de clientes.",
+        desc: "Participe do programa Vidraceiro Ideal ou fale com nossa equipe de distribuição para acessar lançamentos patenteados, reposição e treinamentos.",
+        ctaText: "Ir ao Portal Vidraceiro & B2B →",
+        ctaHref: "profissionais.html#vidraceiro"
+      }
+    };
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        const key = tab.dataset.persona;
-        const cfg = configs[key];
+        const cfg = configs[tab.dataset.persona];
         if (!cfg) return;
         tabs.forEach((t) => {
           const active = t === tab;
@@ -135,13 +138,80 @@
     });
   }
 
-  /* 4. Real Multi-Facet Product Catalog + Comparator */
+  /* 4. Home Featured Highlights (4 Flagship Lines -> Detail Modal or Catalog) */
+  function initHomeFeatured() {
+    const grid = document.getElementById("homeFeaturedGrid");
+    if (!grid) return;
+
+    const featuredIds = ["box-nobre", "box-flex", "box-duplex", "porta-nobre", "box-elegance-oblongo", "box-encanto"];
+    const items = featuredIds.map((id) => DATA.products.find((p) => p.id === id)).filter(Boolean);
+
+    grid.innerHTML = items.map((p) => buildProductCardHtml(p, false)).join("");
+    grid.querySelectorAll("[data-open-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => openProductDetail(btn.dataset.openDetail, btn));
+    });
+  }
+
+  function buildProductCardHtml(p, showCompare = true) {
+    const isCompared = state.compareIds.includes(p.id);
+    const swatchesHtml = p.finishes
+      .slice(0, 5)
+      .map((fid) => {
+        const m = DATA.finishMeta[fid];
+        return m ? `<span class="mini-swatch" style="background:${m.swatch}" title="${m.label}" aria-hidden="true"></span>` : "";
+      })
+      .join("");
+
+    return `
+      <article class="product-card">
+        <div class="product-media">
+          <img src="${p.img}" alt="${p.name} — ${p.categoryLabel} Ideia Glass" loading="lazy" />
+          <span class="product-badge">${p.badge}</span>
+        </div>
+        <div class="product-body">
+          <span class="product-cat">${p.categoryLabel} · ${p.openingLabel}</span>
+          <h3 class="product-title">${p.name}</h3>
+          <p class="product-summary">${p.highlight}.</p>
+          <div class="product-swatches" aria-label="Acabamentos disponíveis: ${p.finishes.map((f) => DATA.finishMeta[f]?.label || f).join(", ")}">
+            ${swatchesHtml}
+            <span class="swatch-count">${p.finishes.length} cores</span>
+          </div>
+          <div class="product-actions">
+            <button type="button" class="btn btn-dark btn-sm btn-detail" data-open-detail="${p.id}">
+              Ver Ficha Técnica
+            </button>
+            ${
+              showCompare
+                ? `<button type="button" class="compare-toggle${isCompared ? " is-selected" : ""}" data-toggle-compare="${p.id}" aria-pressed="${isCompared}">
+                    ${isCompared ? "✓ Comparando" : "+ Comparar"}
+                  </button>`
+                : `<a href="orcamento.html?modelo=${encodeURIComponent(p.name)}" class="btn btn-outline btn-sm">Orçar</a>`
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* 5. Real Multi-Facet Product Catalog + Comparator (catalogo.html) */
   function initCatalog() {
+    const grid = document.getElementById("catalogGrid");
+    if (!grid) return;
+
     const pills = document.querySelectorAll("#categoryPills .pill-btn");
     const searchInput = document.getElementById("catalogSearch");
     const openingSel = document.getElementById("openingFilter");
     const finishSel = document.getElementById("finishFilter");
     const resetBtn = document.getElementById("resetFiltersBtn");
+
+    // Sync initial URL query filters
+    if (openingSel && state.opening !== "todos") openingSel.value = state.opening;
+    if (finishSel && state.finish !== "todos") finishSel.value = state.finish;
+    pills.forEach((p) => {
+      const active = p.dataset.cat === state.category;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-selected", String(active));
+    });
 
     pills.forEach((pill) => {
       pill.addEventListener("click", () => {
@@ -240,49 +310,7 @@
       return;
     }
 
-    grid.innerHTML = filtered
-      .map((p) => {
-        const isCompared = state.compareIds.includes(p.id);
-        const swatchesHtml = p.finishes
-          .slice(0, 5)
-          .map((fid) => {
-            const m = DATA.finishMeta[fid];
-            return m ? `<span class="mini-swatch" style="background:${m.swatch}" title="${m.label}" aria-hidden="true"></span>` : "";
-          })
-          .join("");
-
-        return `
-          <article class="product-card">
-            <div class="product-media">
-              <img src="${p.img}" alt="${p.name} — ${p.categoryLabel} Ideia Glass" loading="lazy" />
-              <span class="product-badge">${p.badge}</span>
-            </div>
-            <div class="product-body">
-              <span class="product-cat">${p.categoryLabel} · ${p.openingLabel}</span>
-              <h3 class="product-title">${p.name}</h3>
-              <p class="product-summary">${p.highlight}.</p>
-              <div class="product-swatches" aria-label="Acabamentos disponíveis: ${p.finishes.map((f) => DATA.finishMeta[f]?.label || f).join(", ")}">
-                ${swatchesHtml}
-                <span class="swatch-count">${p.finishes.length} cores</span>
-              </div>
-              <div class="product-actions">
-                <button type="button" class="btn btn-dark btn-sm btn-detail" data-open-detail="${p.id}">
-                  Ver Ficha Técnica
-                </button>
-                <button
-                  type="button"
-                  class="compare-toggle${isCompared ? " is-selected" : ""}"
-                  data-toggle-compare="${p.id}"
-                  aria-pressed="${isCompared}"
-                >
-                  ${isCompared ? "✓ Comparando" : "+ Comparar"}
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+    grid.innerHTML = filtered.map((p) => buildProductCardHtml(p, true)).join("");
 
     grid.querySelectorAll("[data-open-detail]").forEach((btn) => {
       btn.addEventListener("click", () => openProductDetail(btn.dataset.openDetail, btn));
@@ -331,7 +359,7 @@
     tray.setAttribute("aria-hidden", "false");
   }
 
-  /* 5. Product Technical Sheet Modal (with live finish switcher!) */
+  /* 6. Product Technical Sheet Modal */
   function openProductDetail(productId, triggerEl) {
     const product = DATA.products.find((p) => p.id === productId);
     const modal = document.getElementById("detailModal");
@@ -373,8 +401,8 @@
         </ul>
 
         <div class="hero-actions" style="margin-bottom:0;">
-          <button type="button" class="btn btn-brand" id="modalQuoteBtn">Solicitar Orçamento deste Modelo</button>
-          <a href="${product.manualUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Manual Técnico →</a>
+          <a href="orcamento.html?modelo=${encodeURIComponent(product.name)}" class="btn btn-brand">Solicitar Orçamento deste Modelo</a>
+          <a href="${product.manualUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Manual Técnico →</a>
         </div>
       </div>
     `;
@@ -390,15 +418,10 @@
       });
     });
 
-    document.getElementById("modalQuoteBtn")?.addEventListener("click", () => {
-      closeAllModals();
-      prefillQuoteModel(product.name);
-    });
-
     openModal(modal);
   }
 
-  /* 6. Side-by-Side Comparator Modal */
+  /* 7. Side-by-Side Comparator Modal (catalogo.html) */
   function openCompareModal() {
     if (state.compareIds.length < 2) {
       showToast("Selecione pelo menos 2 modelos no catálogo para comparar lado a lado.");
@@ -449,7 +472,7 @@
             ${items
               .map(
                 (p) =>
-                  `<td><button type="button" class="btn btn-brand btn-sm" data-pick-compare="${p.name}">Orçar este</button></td>`
+                  `<td><a href="orcamento.html?modelo=${encodeURIComponent(p.name)}" class="btn btn-brand btn-sm">Orçar este</a></td>`
               )
               .join("")}
           </tr>
@@ -457,19 +480,15 @@
       </table>
     `;
 
-    wrap.querySelectorAll("[data-pick-compare]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        closeAllModals();
-        prefillQuoteModel(btn.dataset.pickCompare);
-      });
-    });
-
     openModal(modal);
   }
 
-  /* 7. 3-Step Intelligent Bathroom Recommendation Engine */
+  /* 8. 3-Step Intelligent Bathroom Recommendation Engine (simulador.html) */
   function initFinder() {
-    document.querySelectorAll("[data-finder-group]").forEach((group) => {
+    const groups = document.querySelectorAll("[data-finder-group]");
+    if (!groups.length) return;
+
+    groups.forEach((group) => {
       const key = group.dataset.finderGroup;
       group.querySelectorAll(".option-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
@@ -511,9 +530,7 @@
       .slice(0, 2);
 
     const finishLabel = DATA.finishMeta[finish]?.label || finish;
-    if (headline) {
-      headline.textContent = `Top 2 escolhas com acabamento ${finishLabel}`;
-    }
+    if (headline) headline.textContent = `Top 2 escolhas com acabamento ${finishLabel}`;
 
     list.innerHTML = scored
       .map(({ product: p }, idx) => {
@@ -526,7 +543,7 @@
               <h4>${p.name}</h4>
               <p>${p.highlight}.</p>
               <div class="rec-actions">
-                <button type="button" class="btn btn-brand btn-sm" data-rec-quote="${p.name}">Solicitar Orçamento</button>
+                <a href="orcamento.html?modelo=${encodeURIComponent(`${p.name} (${finishLabel})`)}" class="btn btn-brand btn-sm">Solicitar Orçamento</a>
                 <button type="button" class="btn btn-outline btn-sm" data-rec-detail="${p.id}">Ver Ficha</button>
               </div>
             </div>
@@ -535,32 +552,27 @@
       })
       .join("");
 
-    list.querySelectorAll("[data-rec-quote]").forEach((btn) => {
-      btn.addEventListener("click", () => prefillQuoteModel(`${btn.dataset.recQuote} (${finishLabel})`));
-    });
     list.querySelectorAll("[data-rec-detail]").forEach((btn) => {
       btn.addEventListener("click", () => openProductDetail(btn.dataset.recDetail, btn));
     });
   }
 
-  /* 8. Professionals Card -> Quote Profile Router */
-  function initProfessionalsRouting() {
-    document.querySelectorAll("[data-route-profile]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setQuoteProfile(btn.dataset.routeProfile);
-        document.getElementById("orcamento")?.scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => document.getElementById("qName")?.focus(), 450);
-      });
-    });
-  }
-
-  /* 9. Searchable Technical Manuals */
+  /* 9. Searchable Technical Manuals (manuais.html) */
   function initManuals() {
+    const grid = document.getElementById("manualsGrid");
+    if (!grid) return;
+
     const input = document.getElementById("manualSearch");
-    const render = (q = "") => {
-      const grid = document.getElementById("manualsGrid");
-      if (!grid) return;
-      const items = DATA.manuals.filter((m) => `${m.name} ${m.category} ${m.type}`.toLowerCase().includes(q));
+    const pills = document.querySelectorAll("#manualPills .pill-btn");
+
+    const render = () => {
+      const q = (input?.value || "").trim().toLowerCase();
+      const items = DATA.manuals.filter((m) => {
+        const catOk = state.manualCat === "todos" || m.category.toLowerCase() === state.manualCat;
+        const qOk = !q || `${m.name} ${m.category} ${m.type}`.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
       grid.innerHTML = items.length
         ? items
             .map(
@@ -575,28 +587,54 @@
           `
             )
             .join("")
-        : `<p class="result-count">Nenhum manual encontrado para "${q}".</p>`;
+        : `<p class="result-count">Nenhum manual encontrado para essa busca.</p>`;
     };
 
-    input?.addEventListener("input", (e) => render(e.target.value.trim().toLowerCase()));
+    pills.forEach((p) => {
+      p.addEventListener("click", () => {
+        state.manualCat = p.dataset.mcat;
+        pills.forEach((x) => {
+          const active = x === p;
+          x.classList.toggle("is-active", active);
+          x.setAttribute("aria-selected", String(active));
+        });
+        render();
+      });
+    });
+
+    input?.addEventListener("input", render);
     render();
   }
 
-  /* 10. Validated 3-Track Quote Form (Nielsen #5 & #9 — Validate on Blur + Clear Recovery) */
+  /* 10. Validated 3-Track Quote Form (orcamento.html) */
   function initQuoteForm() {
+    const form = document.getElementById("quoteForm");
+    if (!form) return;
+
     const modelSel = document.getElementById("qModel");
     if (modelSel) {
       modelSel.innerHTML =
         `<option value="Ainda quero recomendação da equipe">Ainda quero recomendação da equipe</option>` +
         DATA.products.map((p) => `<option value="${p.name}">${p.name} (${p.categoryLabel})</option>`).join("");
+
+      const urlModel = params.get("modelo");
+      if (urlModel) {
+        const match = Array.from(modelSel.options).find((o) => urlModel.startsWith(o.value));
+        if (match) modelSel.value = match.value;
+        else modelSel.add(new Option(urlModel, urlModel, true, true));
+      }
+    }
+
+    const urlAssunto = params.get("assunto");
+    if (urlAssunto) {
+      const notes = document.getElementById("qNotes");
+      if (notes && !notes.value) notes.value = `Assunto: ${urlAssunto}. `;
     }
 
     document.querySelectorAll(".profile-btn").forEach((btn) => {
       btn.addEventListener("click", () => setQuoteProfile(btn.dataset.profile));
     });
-
-    const form = document.getElementById("quoteForm");
-    if (!form) return;
+    setQuoteProfile(state.quoteProfile);
 
     const validators = {
       qName: (v) => (v.trim().length >= 2 ? "" : "Informe seu nome completo."),
@@ -622,8 +660,7 @@
       e.preventDefault();
       const allValid = Object.keys(validators).map(validateField).every(Boolean);
       if (!allValid) {
-        const firstBad = form.querySelector('[aria-invalid="true"]');
-        firstBad?.focus();
+        form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
 
@@ -660,9 +697,10 @@
   }
 
   function setQuoteProfile(profile) {
-    state.quoteProfile = profile;
+    const safeProfile = ["consumidor", "arquiteto", "vidraceiro"].includes(profile) ? profile : "consumidor";
+    state.quoteProfile = safeProfile;
     document.querySelectorAll(".profile-btn").forEach((b) => {
-      const active = b.dataset.profile === profile;
+      const active = b.dataset.profile === safeProfile;
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", String(active));
     });
@@ -671,39 +709,26 @@
     const companyWrap = document.getElementById("qCompanyWrap");
     const companyLabel = document.getElementById("qCompanyLabel");
     const submitBtn = document.getElementById("quoteSubmitBtn");
+    if (!notice || !submitBtn) return;
 
-    if (profile === "consumidor") {
+    if (safeProfile === "consumidor") {
       notice.textContent =
         "Transparência no atendimento: a Ideia Glass é fabricante dos kits e ferragens (não realiza instalação direta). Conectamos seu pedido às vidraçarias credenciadas mais próximas da sua região.";
-      companyWrap.hidden = true;
+      if (companyWrap) companyWrap.hidden = true;
       submitBtn.textContent = "Encontrar Revenda e Solicitar Orçamento";
-    } else if (profile === "arquiteto") {
+    } else if (safeProfile === "arquiteto") {
       notice.textContent =
         "Canal Arquiteto Ideal: suporte consultivo para especificação de acabamentos, medidas de vão e agendamento no Espaço Lapidar com seu cliente.";
-      companyWrap.hidden = false;
-      companyLabel.textContent = "Escritório de Arquitetura / CAU (opcional)";
+      if (companyWrap) companyWrap.hidden = false;
+      if (companyLabel) companyLabel.textContent = "Escritório de Arquitetura / CAU (opcional)";
       submitBtn.textContent = "Solicitar Apoio Técnico de Especificação";
     } else {
       notice.textContent =
         "Canal B2B (Vidraceiro & Distribuidor): condições comerciais de fábrica, programa Vidraceiro Ideal, mostruários e peças de reposição.";
-      companyWrap.hidden = false;
-      companyLabel.textContent = "Nome da Vidraçaria / Distribuidora ou CNPJ";
+      if (companyWrap) companyWrap.hidden = false;
+      if (companyLabel) companyLabel.textContent = "Nome da Vidraçaria / Distribuidora ou CNPJ";
       submitBtn.textContent = "Solicitar Tabela Comercial B2B";
     }
-  }
-
-  function prefillQuoteModel(modelName) {
-    const sel = document.getElementById("qModel");
-    if (sel) {
-      const match = Array.from(sel.options).find((o) => modelName.startsWith(o.value));
-      if (match) sel.value = match.value;
-      else {
-        const opt = new Option(modelName, modelName, true, true);
-        sel.add(opt);
-      }
-    }
-    document.getElementById("orcamento")?.scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => document.getElementById("qName")?.focus(), 450);
   }
 
   /* 11. Accessible Modal Manager */

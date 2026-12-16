@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Completo — Ideia Glass | Box de Banheiro, Portas e Ferragens</title>
+  <meta name="description" content="Filtre todas as 16 linhas da Ideia Glass por categoria, tipo de abertura e acabamento metálico, e compare até 3 modelos lado a lado." />
+  <meta name="theme-color" content="#0e1012" />
+  <link rel="icon" href="img/logo-ideia-glass.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Ideia Glass — Página inicial">
+        <img src="img/logo-ideia-glass.jpg" alt="Logotipo Ideia Glass" width="66" height="66" class="brand-mark" />
+        <span class="brand-copy">
+          <strong>Ideia Glass</strong>
+          <small>Engenharia em Vidro &amp; Design</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html" aria-current="page">Catálogo</a>
+        <a href="simulador.html">Qual Box Escolher?</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="manuais.html">Manuais</a>
+        <a href="espaco-lapidar.html">Espaço Lapidar</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="orcamento.html" class="btn btn-brand btn-sm header-cta">Solicitar Orçamento</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <a href="index.html">Início</a>
+        <a href="catalogo.html" aria-current="page">Catálogo Completo</a>
+        <a href="simulador.html">Qual Box Escolher?</a>
+        <a href="profissionais.html">Profissionais</a>
+        <a href="manuais.html">Manuais Técnicos</a>
+        <a href="espaco-lapidar.html">Espaço Lapidar</a>
+        <a href="orcamento.html" class="btn btn-brand">Solicitar Orçamento</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="page-hero surface-dark">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Navegação estrutural">
+          <a href="index.html">Início</a>
+          <span aria-hidden="true">/</span>
+          <span>Catálogo de Produtos</span>
+        </nav>
+        <p class="eyebrow">16 Linhas Oficiais · Filtros em Tempo Real</p>
+        <h1 class="hero-title" style="max-width: 24ch;">
+          Selecione as <span>características</span> do produto ideal.
+        </h1>
+        <p class="hero-lead" style="margin-bottom: 0;">
+          Filtre por categoria, sistema de abertura, acabamento metálico ou busque por recurso.
+          Marque até 3 linhas em <strong>+ Comparar</strong> para ver a tabela técnica lado a lado.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-workbench" role="region" aria-label="Filtros do catálogo de produtos">
+          <div class="filter-pills" id="categoryPills" role="tablist" aria-label="Filtrar por categoria">
+            <button type="button" class="pill-btn is-active" data-cat="todos" role="tab" aria-selected="true">Todos (16)</button>
+            <button type="button" class="pill-btn" data-cat="box" role="tab" aria-selected="false">Box de Banheiro</button>
+            <button type="button" class="pill-btn" data-cat="porta" role="tab" aria-selected="false">Portas de Vidro</button>
+            <button type="button" class="pill-btn" data-cat="lancamento" role="tab" aria-selected="false">Lançamentos (Sauna)</button>
+            <button type="button" class="pill-btn" data-cat="acessorio" role="tab" aria-selected="false">Acessórios &amp; Ferragens</button>
+          </div>
+
+          <div class="filter-top-row">
+            <div class="search-field">
+              <label for="catalogSearch" class="sr-only">Buscar produto por nome ou característica</label>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="catalogSearch"
+                placeholder="Buscar por nome ou recurso (ex.: amortecedor, canto, 180°, sauna, laminado)..."
+              />
+            </div>
+
+            <div>
+              <label for="openingFilter" class="sr-only">Filtrar por tipo de abertura</label>
+              <select id="openingFilter" class="filter-select">
+                <option value="todos">Abertura: Todas</option>
+                <option value="correr">De Correr / Roldanas</option>
+                <option value="articulado">Articulado (Até 90% Vão Livre)</option>
+                <option value="giro">Giro 180° Semiautomático</option>
+                <option value="canto">Especial para Canto (Em L / Curvo)</option>
+                <option value="sauna">Até o Teto / Estilo Sauna</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="finishFilter" class="sr-only">Filtrar por acabamento metálico</label>
+              <select id="finishFilter" class="filter-select">
+                <option value="todos">Acabamento: Todos</option>
+                <option value="preto">Preto / Preto Fosco</option>
+                <option value="dourado">Dourado</option>
+                <option value="cromado">Cromado / Brilhante</option>
+                <option value="rose">Rose Gold</option>
+                <option value="escovado">Aço Escovado</option>
+                <option value="branco">Branco</option>
+                <option value="madeira">Amadeirado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <p class="result-count" id="resultCount" aria-live="polite">Mostrando 16 produtos</p>
+          <button type="button" class="reset-filters-btn" id="resetFiltersBtn" hidden>Limpar filtros</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer surface-dark">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <p>© 2026 Ideia Glass · Rua 13 de Maio, 911 — Bela Vista, SP · Central: (11) 3016-9300</p>
+        <a href="auditoria-ux.html" class="audit-pill-link">Ver Diagnóstico UX →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Comparison Tray -->
+  <div class="compare-tray" id="compareTray" aria-live="polite" aria-hidden="true">
+    <div class="compare-tray-info">
+      <strong id="compareCount">0</strong>
+      <span id="compareNames">modelos selecionados para comparar</span>
+    </div>
+    <div class="compare-tray-actions">
+      <button type="button" class="btn btn-outline-inverse btn-sm" id="clearCompareBtn">Limpar</button>
+      <button type="button" class="btn btn-brand btn-sm" id="openCompareBtn">Comparar Agora</button>
+    </div>
+  </div>
+
+  <!-- Product Technical Sheet Dialog -->
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fechar ficha técnica">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+      <div class="detail-grid" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="compareModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fechar comparador">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+      <span class="eyebrow">Comparativo Técnico Lado a Lado</span>
+      <h2 class="section-title" id="compareModalTitle" style="font-size: 1.6rem;">Compare as especificações dos modelos</h2>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

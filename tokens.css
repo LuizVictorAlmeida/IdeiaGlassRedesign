@@ -102,5 +102,5 @@
   --focus-ring-inverse: 0 0 0 2px var(--bg-inverse), 0 0 0 4px var(--brand-yellow);
 
   --container-max: 1240px;
-  --header-h: 74px;
+  --header-h: 88px;
 }
