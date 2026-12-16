@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico UX &amp; Arquitetura do Redesign — Ideia Glass</title>
+  <meta name="theme-color" content="#0e1012" />
+  <link rel="icon" href="img/logo-ideia-glass.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .audit-hero {
+      background: var(--bg-inverse);
+      color: var(--fg-inverse);
+      padding: var(--space-12) 0 var(--space-16);
+      border-bottom: 1px solid var(--border-inverse);
+    }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      margin-top: var(--space-8);
+    }
+    .audit-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-xs);
+    }
+    .sev-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+    .sev-crit { background: var(--status-danger-bg); color: var(--status-danger); }
+    .sev-major { background: #fef3c7; color: #92400e; }
+    .sev-sys { background: var(--status-success-bg); color: var(--status-success); }
+    .audit-card h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1.2rem; }
+    .audit-card p { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--fg-muted); }
+    .audit-fix {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--bg-inverse);
+      font-size: var(--text-sm);
+      color: var(--fg-primary);
+    }
+    .framework-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    @media (min-width: 820px) {
+      .audit-grid, .framework-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="img/logo-ideia-glass.jpg" alt="Ideia Glass" width="40" height="40" class="brand-mark" />
+        <span class="brand-copy">
+          <strong>Ideia Glass · Auditoria UX</strong>
+          <small>Estudo de Redesign &amp; Design System</small>
+        </span>
+      </a>
+      <a href="index.html" class="btn btn-brand btn-sm">← Voltar ao Novo Site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="audit-hero surface-dark">
+      <div class="container">
+        <p class="eyebrow">Auditoria Técnica &amp; Experiência do Usuário · ideiaglass.com.br</p>
+        <h1 class="hero-title" style="max-width: 22ch;">
+          10 gargalos reais encontrados no site atual — e como o <span>redesign</span> resolve cada um.
+        </h1>
+        <p class="hero-lead" style="margin-bottom: 0;">
+          Estudo baseado nas Heurísticas de Nielsen, Laws of UX (Hick, Fitts, Jakob), WCAG 2.2 AA
+          (A11Y Project Checklist) e arquitetura de Design Tokens inspirada em Shadcn/ui, IBM Carbon,
+          Open Props e Material 3.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Diagnóstico Antes × Depois</p>
+            <h2 class="section-title">Achados reais na auditoria ao vivo.</h2>
+          </div>
+          <p class="section-desc">
+            Todos os pontos abaixo foram levantados diretamente nas páginas atuais de
+            <code>ideiaglass.com.br</code> (Home, Box, Portas, Linhas, Lançamentos, Profissional e Orçamento).
+          </p>
+        </div>
+
+        <div class="audit-grid">
+          <article class="audit-card">
+            <span class="sev-badge sev-crit">Crítico · UX / Confiança</span>
+            <h3>1. Filtro falso em Box e Portas</h3>
+            <p>
+              As páginas <code>/box-de-banheiro/</code> e <code>/porta-de-vidro/</code> exibem o texto
+              <em>"Selecione as características do produto"</em>, mas não possuem nenhum filtro interativo real.
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada (Heurística #4):</strong> Catálogo interativo com busca em tempo real, filtros por categoria, sistema de abertura e acabamento + comparador lado a lado de até 3 modelos.
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-crit">Crítico · Primeira Impressão</span>
+            <h3>2. Hero sem produto, sem CTA e cortado no mobile</h3>
+            <p>
+              A primeira dobra atual exibe foto de casal/criança de toalha sem mostrar nenhuma ferragem ou box, sem botão de ação, e o texto <em>"Seu jeito nossa ideia"</em> corta na borda direita em telas de 375px.
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada (Lei de Fitts):</strong> Produto flagship (Box Nobre) acima da dobra com seletor ao vivo de 4 acabamentos reais, CTA primário com 46px+ de altura e 0% overflow horizontal.
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-crit">Crítico · Links Mortos &amp; Template</span>
+            <h3>3. Link morto em Distribuidor e páginas de lançamento quebradas</h3>
+            <p>
+              <code>Profissional &gt; Distribuidor Ideal</code> aponta para <code>#</code>; <code>/linhas/</code> manda para tags de blog; e os lançamentos <strong>Box Duplex / Triplex</strong> exibem popup bloqueante com link de template não editado (<code>royal-elementor-addons.com</code>).
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada:</strong> Todos os 16 produtos reais (incluindo Duplex e Triplex) integrados ao catálogo oficial com ficha técnica completa, e portal B2B funcional para Distribuidores.
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-crit">Crítico · UI / Acessibilidade</span>
+            <h3>4. Ícones quebrados (▯) e contraste insuficiente (WCAG)</h3>
+            <p>
+              Fontes de ícone falham no menu (<code>▯</code>) e os botões sociais do rodapé aparecem como quadrados coloridos vazios; textos brancos sobre fotos claras prejudicam leitura.
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada (A11Y Project Checklist):</strong> SVGs inline nítidos, contraste mínimo AA/AAA (14.3:1 no botão amarelo), <code>skip-link</code>, navegação por teclado, <code>focus-visible</code> e <code>prefers-reduced-motion</code>.
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-major">Alto Impacto · Lei de Hick</span>
+            <h3>5. Menu inchado (9 itens) e personas misturadas</h3>
+            <p>
+              O menu atual mistura 9 itens e redireciona Consumidor Final e Arquiteto para o mesmo formulário, enquanto <code>Arquiteto Ideal</code> não oferece ferramentas técnicas.
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada (Lei de Hick):</strong> Navegação reduzida para 5 itens objetivos + faixa interativa de seleção de perfil logo abaixo do Hero (Consumidor / Arquiteto / Vidraceiro &amp; Distribuidor).
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-major">Alto Impacto · Conversão</span>
+            <h3>6. Dificuldade para escolher entre 11 modelos de box</h3>
+            <p>
+              O consumidor comum não sabe a diferença prática entre Flex, Certo, Elegance, Encanto, Nobre e Reto — nem descobre rápido que a Ideia Glass conecta a vidraceiros parceiros.
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada (Progressive Disclosure):</strong> Assistente de 3 passos ("Qual Box Escolher?") que recomenda os 2 modelos ideais pelo formato do banheiro + transparência imediata no orçamento.
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-major">Alto Impacto · Operação</span>
+            <h3>7. Manuais difíceis de achar na obra &amp; erro em "Espaço Lápidar"</h3>
+            <p>
+              Vidraceiros no canteiro precisam acessar manuais rapidamente no celular; além disso, o menu atual traz erro de acentuação em <em>"Espaço Lápidar"</em> e embeds de vídeo quebrados.
+            </p>
+            <div class="audit-fix">
+              <strong>Solução aplicada:</strong> Central de Manuais Técnicos buscável em tempo real com acesso ao PDF oficial do Kit Reto e demais linhas, mais correção ortográfica para <strong>Espaço Lapidar</strong>.
+            </div>
+          </article>
+
+          <article class="audit-card">
+            <span class="sev-badge sev-sys">Arquitetura · Escalabilidade</span>
+            <h3>8. Design System modular pronto para evoluir</h3>
+            <p>
+              A base foi construída com separação limpa entre <code>tokens.css</code> (paleta, escalas e estados), <code>data.js</code> (catálogo estruturado) e <code>app.js</code> (lógica de interface).
+            </p>
+            <div class="audit-fix">
+              <strong>Próximos passos em produção:</strong> Conectar o formulário ao CRM/WhatsApp Business oficial, plugar biblioteca 3D/BIM (SketchUp/Revit) para arquitetos e integrar busca por CEP de revendas credenciadas.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Padrões de Engenharia Aplicados</p>
+            <h2 class="section-title">Referências técnicas que guiaram o código.</h2>
+          </div>
+          <p class="section-desc">
+            Decisões justificáveis tecnicamente — prontas para discussão com time de produto, marketing ou diretoria.
+          </p>
+        </div>
+
+        <div class="framework-grid">
+          <div class="audit-card">
+            <h3>Shadcn/ui + IBM Carbon + Open Props</h3>
+            <p>Tokens semânticos em <code>tokens.css</code> (superfícies, hierarquia de texto, escala de 4/8px, tabela comparativa Carbon e modais/cards acessíveis estilo Shadcn).</p>
+          </div>
+          <div class="audit-card">
+            <h3>Laws of UX + Nielsen Heuristics + A11Y</h3>
+            <p>Lei de Hick (5 links no topo), Lei de Fitts (alvos táteis ≥ 44px), validação de formulário on-blur com recuperação clara de erro e conformidade WCAG 2.2 AA.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-8); text-align: center;">
+          <a href="index.html" class="btn btn-brand">Explorar o Novo Site Interativo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

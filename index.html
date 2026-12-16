@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ideia Glass — Engenharia &amp; Design em Box de Banheiro e Portas de Vidro</title>
+  <meta
+    name="description"
+    content="Soluções inovadoras em kits e ferragens para box de banheiro e portas de vidro. Conheça Box Nobre, Elegance, Flex, Certo, Encanto, Due, Reto, Duplex, Triplex e Portas Vision e Nobre."
+  />
+  <meta name="theme-color" content="#0e1012" />
+  <link rel="icon" href="img/logo-ideia-glass.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Header: Lean 5-link architecture (Hick's Law) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Ideia Glass — Página inicial">
+        <img src="img/logo-ideia-glass.jpg" alt="Logotipo Ideia Glass" width="42" height="42" class="brand-mark" />
+        <span class="brand-copy">
+          <strong>Ideia Glass</strong>
+          <small>Engenharia em Vidro &amp; Design</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#simulador">Qual Box Escolher?</a>
+        <a href="#profissionais">Profissionais</a>
+        <a href="#manuais">Manuais</a>
+        <a href="#espaco-lapidar">Espaço Lapidar</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#orcamento" class="btn btn-brand btn-sm header-cta">Solicitar Orçamento</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Abrir menu de navegação"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <a href="#catalogo">Catálogo Completo (16 linhas)</a>
+        <a href="#simulador">Qual Box Escolher?</a>
+        <a href="#profissionais">Arquitetos, Vidraceiros &amp; Distribuidores</a>
+        <a href="#manuais">Manuais Técnicos</a>
+        <a href="#espaco-lapidar">Espaço Lapidar · Bela Vista, SP</a>
+        <a href="#orcamento" class="btn btn-brand">Solicitar Orçamento / Revenda</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Hero: Product-first showcase + Live Finish Previewer -->
+    <section class="hero surface-dark" id="topo">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-kicker">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l2.2 5.4L20 10.6l-4.4 3.8 1.3 5.6L12 17l-4.9 3 1.3-5.6L4 10.6l5.8-2.2z" />
+            </svg>
+            SEU JEITO, NOSSA IDEIA · FABRICANTE NACIONAL
+          </span>
+
+          <h1 class="hero-title">
+            Design arquitetônico em <span>box de banheiro</span> e portas de vidro.
+          </h1>
+
+          <p class="hero-lead">
+            Ferragens em metais nobres, roldanas aparentes, amortecimento suave e garantia de
+            fábrica. Encontre o modelo exato para o seu espaço em menos de 1 minuto.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#simulador" class="btn btn-brand">
+              <span>Descobrir Meu Box Ideal</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#catalogo" class="btn btn-outline-inverse">Explorar 16 Linhas</a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Diferenciais da Ideia Glass">
+            <div>
+              <strong>15+ Linhas</strong>
+              <span>Boxes, portas e ferragens</span>
+            </div>
+            <div>
+              <strong>Até 10 Cores</strong>
+              <span>Acabamentos metálicos</span>
+            </div>
+            <div>
+              <strong>Garantia</strong>
+              <span>Qualidade de fábrica</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-card">
+            <div class="hero-photo-wrap">
+              <img
+                id="heroPreviewImg"
+                src="img/hero-nobre-black.jpg"
+                alt="Box Nobre Ideia Glass instalado com acabamento Preto"
+                width="600"
+                height="498"
+                fetchpriority="high"
+              />
+              <div class="hero-photo-caption" id="heroPreviewCaption">
+                Box Nobre · Acabamento Preto com amortecedor integrado
+              </div>
+            </div>
+
+            <div class="hero-swatcher">
+              <span class="swatcher-label">Teste o acabamento:</span>
+              <div class="swatch-group" id="heroSwatchGroup" role="group" aria-label="Alternar acabamento do Box Nobre">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persona Router Strip (Fixes unclear audience paths) -->
+    <section class="persona-strip" aria-label="Escolha seu perfil de navegação">
+      <div class="container persona-shell">
+        <div class="persona-tabs" role="tablist" aria-label="Perfil do visitante">
+          <button type="button" class="persona-tab is-active" data-persona="consumidor" role="tab" aria-selected="true">
+            Para Minha Casa (Consumidor)
+          </button>
+          <button type="button" class="persona-tab" data-persona="arquiteto" role="tab" aria-selected="false">
+            Arquiteto &amp; Designer
+          </button>
+          <button type="button" class="persona-tab" data-persona="vidraceiro" role="tab" aria-selected="false">
+            Vidraceiro &amp; Distribuidor
+          </button>
+        </div>
+
+        <div class="persona-panel" id="personaPanel" aria-live="polite">
+          <div class="persona-panel-copy">
+            <strong id="personaTitle">Vai reformar ou construir? Escolha o box certo sem dúvida.</strong>
+            <p id="personaDesc">
+              A Ideia Glass fabrica os kits e ferragens de alto padrão e conecta você a uma
+              vidraçaria parceira credenciada na sua região para medição e instalação.
+            </p>
+          </div>
+          <a href="#simulador" class="btn btn-dark" id="personaCta">Usar Recomendador de Box →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL Multi-Facet Interactive Product Catalog -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Catálogo Completo · Filtros Reais em Tempo Real</p>
+            <h2 class="section-title">Selecione as características do produto.</h2>
+          </div>
+          <p class="section-desc">
+            Filtre por categoria, sistema de abertura, acabamento ou busque pelo nome. Selecione
+            até 3 linhas para comparar lado a lado.
+          </p>
+        </div>
+
+        <div class="filter-workbench" role="region" aria-label="Filtros do catálogo de produtos">
+          <div class="filter-pills" id="categoryPills" role="tablist" aria-label="Filtrar por categoria">
+            <button type="button" class="pill-btn is-active" data-cat="todos" role="tab" aria-selected="true">Todos (16)</button>
+            <button type="button" class="pill-btn" data-cat="box" role="tab" aria-selected="false">Box de Banheiro</button>
+            <button type="button" class="pill-btn" data-cat="porta" role="tab" aria-selected="false">Portas de Vidro</button>
+            <button type="button" class="pill-btn" data-cat="lancamento" role="tab" aria-selected="false">Lançamentos (Sauna)</button>
+            <button type="button" class="pill-btn" data-cat="acessorio" role="tab" aria-selected="false">Acessórios &amp; Ferragens</button>
+          </div>
+
+          <div class="filter-top-row">
+            <div class="search-field">
+              <label for="catalogSearch" class="sr-only">Buscar produto por nome ou característica</label>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="catalogSearch"
+                placeholder="Buscar por nome, recurso (ex.: amortecedor, canto, 180°, sauna)..."
+              />
+            </div>
+
+            <div>
+              <label for="openingFilter" class="sr-only">Filtrar por tipo de abertura</label>
+              <select id="openingFilter" class="filter-select">
+                <option value="todos">Abertura: Todas</option>
+                <option value="correr">De Correr / Roldanas</option>
+                <option value="articulado">Articulado (Até 90% Vão Livre)</option>
+                <option value="giro">Giro 180° Semiautomático</option>
+                <option value="canto">Especial para Canto (Em L / Curvo)</option>
+                <option value="sauna">Até o Teto / Estilo Sauna</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="finishFilter" class="sr-only">Filtrar por acabamento metálico</label>
+              <select id="finishFilter" class="filter-select">
+                <option value="todos">Acabamento: Todos</option>
+                <option value="preto">Preto / Preto Fosco</option>
+                <option value="dourado">Dourado</option>
+                <option value="cromado">Cromado / Brilhante</option>
+                <option value="rose">Rose Gold</option>
+                <option value="escovado">Aço Escovado</option>
+                <option value="branco">Branco</option>
+                <option value="madeira">Amadeirado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <p class="result-count" id="resultCount" aria-live="polite">Mostrando 16 produtos</p>
+          <button type="button" class="reset-filters-btn" id="resetFiltersBtn" hidden>Limpar filtros</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Interactive Bathroom Finder (Progressive Disclosure) -->
+    <section class="section section--dark surface-dark" id="simulador">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Assistente de Especificação · 3 Passos</p>
+            <h2 class="section-title">Qual modelo Ideia Glass combina com o seu ambiente?</h2>
+          </div>
+          <p class="section-desc">
+            Responda três perguntas rápidas sobre o formato do espaço, prioridade de uso e
+            acabamento dos metais para receber uma recomendação técnica na hora.
+          </p>
+        </div>
+
+        <div class="finder-shell">
+          <div class="finder-steps">
+            <div class="finder-card">
+              <span class="finder-step-label">Passo 01 de 03</span>
+              <h3>Como é o espaço onde o vidro será instalado?</h3>
+              <div class="option-grid" data-finder-group="space">
+                <button type="button" class="option-chip is-active" data-val="pequeno">Banheiro Pequeno / Vão Estreito</button>
+                <button type="button" class="option-chip" data-val="medio">Banheiro Frontal Padrão</button>
+                <button type="button" class="option-chip" data-val="canto">Box de Canto (Em L)</button>
+                <button type="button" class="option-chip" data-val="grande">Sala de Banho / Duplo Chuveiro</button>
+                <button type="button" class="option-chip" data-val="divisoria">Divisão de Ambientes (Porta)</button>
+              </div>
+            </div>
+
+            <div class="finder-card">
+              <span class="finder-step-label">Passo 02 de 03</span>
+              <h3>Qual é a sua prioridade principal?</h3>
+              <div class="option-grid" data-finder-group="priority">
+                <button type="button" class="option-chip is-active" data-val="espaco">Máximo Vão Livre / Acessibilidade</button>
+                <button type="button" class="option-chip" data-val="amortecedor">Amortecedor Suave (Sem Batidas)</button>
+                <button type="button" class="option-chip" data-val="roldana">Roldanas Aparentes de Design</button>
+                <button type="button" class="option-chip" data-val="sauna">Até o Teto (Estilo Sauna)</button>
+              </div>
+            </div>
+
+            <div class="finder-card">
+              <span class="finder-step-label">Passo 03 de 03</span>
+              <h3>Qual acabamento combina com seus metais?</h3>
+              <div class="option-grid" data-finder-group="finish">
+                <button type="button" class="option-chip is-active" data-val="preto">Preto</button>
+                <button type="button" class="option-chip" data-val="dourado">Dourado</button>
+                <button type="button" class="option-chip" data-val="cromado">Cromado</button>
+                <button type="button" class="option-chip" data-val="rose">Rose Gold</button>
+                <button type="button" class="option-chip" data-val="branco">Branco</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="finder-results" aria-live="polite">
+            <div class="finder-results-head">
+              <span class="eyebrow">Recomendação Técnica</span>
+              <h3 id="finderHeadline">Os modelos ideais para o seu projeto</h3>
+            </div>
+            <div class="rec-list" id="finderResultsList">
+              <!-- Populated by app.js -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Professionals Portal (Fixes dead Distribuidor Ideal link!) -->
+    <section class="section section--alt" id="profissionais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Ecossistema Profissional Ideia Glass</p>
+            <h2 class="section-title">Jornadas separadas para quem projeta, instala e distribui.</h2>
+          </div>
+          <p class="section-desc">
+            Sem links mortos nem páginas misturadas: ferramentas objetivas para arquitetos,
+            vidraceiros e distribuidores em todo o Brasil.
+          </p>
+        </div>
+
+        <div class="pro-grid">
+          <article class="pro-card">
+            <span class="eyebrow">Arquiteto Ideal</span>
+            <h3>Arquitetos &amp; Designers de Interiores</h3>
+            <p>
+              Especifique kits com acabamento compatível com metais de alto padrão, fichas técnicas
+              claras e atendimento consultivo no showroom.
+            </p>
+            <ul class="pro-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Paleta coordenada (Preto, Dourado, Rose, Escovado e Madeira)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Suporte técnico para projetos de vãos especiais e estilo sauna</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Visita técnica com cliente ao Espaço Lapidar (Bela Vista, SP)</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-dark btn-full" data-route-profile="arquiteto">
+              Solicitar Apoio para Projeto
+            </button>
+          </article>
+
+          <article class="pro-card">
+            <span class="eyebrow">Vidraceiro Ideal</span>
+            <h3>Vidraçarias &amp; Instaladores</h3>
+            <p>
+              Valorize sua vidraçaria oferecendo produtos patenteados com maior margem, indicação de
+              clientes da sua região e suporte de pós-venda.
+            </p>
+            <ul class="pro-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Sistema de Indicação de Clientes qualificados na sua região</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Apoio de marketing, mostruários e solicitação rápida de reposição</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Lista de prioridade para próximos treinamentos presenciais</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-dark btn-full" data-route-profile="vidraceiro">
+              Quero Ser Vidraceiro Ideal
+            </button>
+          </article>
+
+          <article class="pro-card">
+            <span class="eyebrow">Distribuidor Ideal · B2B</span>
+            <h3>Distribuidores &amp; Revendas</h3>
+            <p>
+              Leve o portfólio completo da marca referência em ferragens de vidro para sua rede de
+              vidraceiros com padronização de componentes.
+            </p>
+            <ul class="pro-list">
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Tubo oblongo padronizado (otimiza giro de estoque entre linhas)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Linha completa de lançamentos (Box Duplex, Triplex e Linha Nobre)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Atendimento comercial direto da fábrica em São Paulo</span>
+              </li>
+            </ul>
+            <button type="button" class="btn btn-dark btn-full" data-route-profile="vidraceiro">
+              Falar com Comercial Distribuição
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable Technical Manuals Hub -->
+    <section class="section" id="manuais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Documentação Técnica · Acesso Rápido</p>
+            <h2 class="section-title">Manuais de instalação organizados e buscáveis.</h2>
+          </div>
+          <p class="section-desc">
+            Encontre rapidamente o guia de instalação, folgas de vidro e especificações oficiais de
+            cada linha direto pelo celular na obra.
+          </p>
+        </div>
+
+        <div class="manuals-bar">
+          <div class="search-field" style="flex: 1 1 280px;">
+            <label for="manualSearch" class="sr-only">Filtrar manuais técnicos</label>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="manualSearch" placeholder="Filtrar manual (ex.: Box Reto, Flex, Nobre, Porta Vision)..." />
+          </div>
+          <a
+            href="https://www.ideiaglass.com.br/duvida-tecnica/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Suporte Técnico Oficial →
+          </a>
+        </div>
+
+        <div class="manuals-grid" id="manualsGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaço Lapidar Showroom (Typo Fixed) -->
+    <section class="section section--alt" id="espaco-lapidar">
+      <div class="container">
+        <div class="lapidar-card surface-dark">
+          <div>
+            <p class="eyebrow">Showroom &amp; Arena de Eventos · São Paulo</p>
+            <h2 class="section-title">Conheça o Espaço Lapidar Ideia Glass.</h2>
+            <p class="section-desc" style="margin-top: 14px;">
+              Um ambiente projetado para arquitetos, vidraceiros e consumidores testarem de perto o
+              deslizamento, os amortecedores e o acabamento real das nossas linhas de box e portas.
+            </p>
+
+            <div class="lapidar-info-list">
+              <div>
+                <strong>Endereço</strong>
+                <span>Rua 13 de Maio, 911 — Bela Vista, São Paulo - SP</span>
+              </div>
+              <div>
+                <strong>Horário de Atendimento</strong>
+                <span>Seg. a Qui.: 8h–12h e 13h–18h · Sex.: 8h–12h e 13h–17h</span>
+              </div>
+              <div>
+                <strong>Telefone Direto</strong>
+                <span>(11) 3016-9300</span>
+              </div>
+              <div>
+                <strong>Treinamentos &amp; Workshops</strong>
+                <span>Agenda periódica para capacitação de vidraceiros</span>
+              </div>
+            </div>
+
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="#orcamento" class="btn btn-brand">Agendar Visita ao Showroom</a>
+              <a href="tel:+551130169300" class="btn btn-outline-inverse">Ligar (11) 3016-9300</a>
+            </div>
+          </div>
+
+          <div class="lapidar-media">
+            <img src="img/box-duplex.jpg" alt="Box Duplex estilo sauna exposto no padrão showroom" loading="lazy" />
+            <img src="img/porta-nobre-madeira.jpg" alt="Porta Nobre amadeirada com amortecedor" loading="lazy" />
+            <img src="img/box-triplex.jpg" alt="Box Triplex de três folhas até o teto" loading="lazy" />
+            <img src="img/porta-nobre-escovado.jpg" alt="Porta Nobre aço escovado dividindo sala e cozinha" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guided 3-Track Orçamento / Reseller Flow -->
+    <section class="section" id="orcamento">
+      <div class="container quote-grid">
+        <div>
+          <p class="eyebrow">Atendimento &amp; Rede Credenciada</p>
+          <h2 class="section-title">Solicite orçamento ou encontre uma revenda próxima.</h2>
+          <p class="section-desc" style="margin-top: 14px;">
+            Selecione o seu perfil ao lado para ser direcionado ao fluxo certo sem perder tempo.
+          </p>
+
+          <div class="notice-box" id="quotePolicyNotice">
+            Transparência no atendimento: a Ideia Glass é fabricante dos kits e ferragens (não
+            realiza instalação direta). Para consumidores finais, conectamos seu pedido às
+            vidraçarias credenciadas mais próximas da sua região.
+          </div>
+
+          <p class="section-desc" style="font-size: 0.88rem;">
+            Prefere falar direto com a central na Bela Vista? Ligue para
+            <strong><a href="tel:+551130169300">(11) 3016-9300</a></strong> em horário comercial ou
+            acesse a <a href="https://www.ideiaglass.com.br/garantia/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">página de Garantia</a>.
+          </p>
+        </div>
+
+        <form class="quote-form" id="quoteForm" novalidate>
+          <div class="profile-switch" role="tablist" aria-label="Tipo de solicitante">
+            <button type="button" class="profile-btn is-active" data-profile="consumidor" role="tab" aria-selected="true">
+              Consumidor Final
+            </button>
+            <button type="button" class="profile-btn" data-profile="arquiteto" role="tab" aria-selected="false">
+              Arquiteto / Obra
+            </button>
+            <button type="button" class="profile-btn" data-profile="vidraceiro" role="tab" aria-selected="false">
+              Vidraceiro / B2B
+            </button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="qName">Nome completo *</label>
+              <input type="text" id="qName" name="qName" autocomplete="name" placeholder="Ex.: Mariana Oliveira" aria-describedby="errName" required />
+              <span class="field-error" id="errName" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="qPhone">WhatsApp / Telefone *</label>
+              <input type="tel" id="qPhone" name="qPhone" autocomplete="tel" placeholder="(11) 99999-9999" aria-describedby="errPhone" required />
+              <span class="field-error" id="errPhone" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="qCity">Cidade e Estado *</label>
+              <input type="text" id="qCity" name="qCity" placeholder="Ex.: São Paulo - SP" aria-describedby="errCity" required />
+              <span class="field-error" id="errCity" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="qModel">Linha de interesse</label>
+              <select id="qModel" name="qModel">
+                <!-- Populated by app.js -->
+              </select>
+            </div>
+
+            <div class="field field--full" id="qCompanyWrap" hidden>
+              <label for="qCompany" id="qCompanyLabel">Escritório / Vidraçaria / CNPJ (opcional)</label>
+              <input type="text" id="qCompany" name="qCompany" placeholder="Nome da empresa ou escritório" />
+            </div>
+
+            <div class="field field--full">
+              <label for="qNotes">Medidas aproximadas, acabamento ou observações</label>
+              <textarea id="qNotes" name="qNotes" placeholder="Ex.: Vão de 1,40m frontal, acabamento Preto Fosco, reforma prevista para próximo mês..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-brand btn-full" id="quoteSubmitBtn">
+            Gerar Solicitação de Orçamento
+          </button>
+
+          <div class="quote-success" id="quoteSuccess" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Crisp Inline SVG Social Icons (Fixes Blank Squares!) -->
+  <footer class="site-footer surface-dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#topo" class="brand" style="margin-bottom: 12px;">
+            <img src="img/logo-ideia-glass.jpg" alt="Logotipo Ideia Glass" width="40" height="40" class="brand-mark" />
+            <span class="brand-copy">
+              <strong>Ideia Glass</strong>
+              <small>Rua 13 de Maio, 911 — Bela Vista, SP</small>
+            </span>
+          </a>
+          <p style="font-size: 0.85rem; color: var(--fg-inverse-muted); margin: 0;">
+            Fabricante nacional de kits e ferragens de alto padrão para boxes de banheiro e portas
+            de vidro. Central: (11) 3016-9300.
+          </p>
+          <div class="social-row" aria-label="Redes sociais oficiais da Ideia Glass">
+            <a href="https://www.instagram.com/ideiaglass/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Ideia Glass">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.youtube.com/user/ideiaglass" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube Ideia Glass">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.2l5 2.8-5 2.8V9.2z" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.facebook.com/ideiaglass.ferragens/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Ideia Glass">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg>
+            </a>
+            <a href="https://br.pinterest.com/ideiaglass/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Pinterest Ideia Glass">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 19l1.8-7.2M10.5 14c1.2 1.2 3.8.8 4.4-1.3.7-2.4-.9-4.7-3.4-4.7-2.4 0-4 1.8-3.6 3.9"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ideia-glass-85ba73113/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn Ideia Glass">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.1M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Produtos</h4>
+          <ul>
+            <li><a href="#catalogo">Box Nobre &amp; Elegance</a></li>
+            <li><a href="#catalogo">Box Flex, Certo &amp; Encanto</a></li>
+            <li><a href="#catalogo">Box Reto, Duplex &amp; Triplex</a></li>
+            <li><a href="#catalogo">Portas Vision, Nobre, Flex &amp; Certa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Profissionais</h4>
+          <ul>
+            <li><a href="#profissionais">Arquiteto Ideal</a></li>
+            <li><a href="#profissionais">Vidraceiro Ideal</a></li>
+            <li><a href="#profissionais">Distribuidor Ideal</a></li>
+            <li><a href="#manuais">Manuais Técnicos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="#espaco-lapidar">Espaço Lapidar (Showroom)</a></li>
+            <li><a href="https://www.ideiaglass.com.br/garantia/" target="_blank" rel="noopener noreferrer">Garantia de Fábrica</a></li>
+            <li><a href="https://www.ideiaglass.com.br/duvida-tecnica/" target="_blank" rel="noopener noreferrer">Dúvida Técnica</a></li>
+            <li><a href="https://www.ideiaglass.com.br/dicas/" target="_blank" rel="noopener noreferrer">Blog Dicas &amp; Idealize</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Ideia Glass — Conceito de Redesign UX/UI com foco em acessibilidade e conversão.</p>
+        <a href="auditoria-ux.html" class="audit-pill-link">
+          Ver Diagnóstico UX &amp; Arquitetura do Redesign →
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Comparison Tray -->
+  <div class="compare-tray" id="compareTray" aria-live="polite" aria-hidden="true">
+    <div class="compare-tray-info">
+      <strong id="compareCount">0</strong>
+      <span id="compareNames">modelos selecionados para comparar</span>
+    </div>
+    <div class="compare-tray-actions">
+      <button type="button" class="btn btn-outline-inverse btn-sm" id="clearCompareBtn">Limpar</button>
+      <button type="button" class="btn btn-brand btn-sm" id="openCompareBtn">Comparar Agora</button>
+    </div>
+  </div>
+
+  <!-- Product Technical Sheet Dialog (Shadcn Accessible Modal) -->
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fechar ficha técnica">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+      <div class="detail-grid" id="detailContent">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal (Carbon Data Table) -->
+  <div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="compareModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fechar comparador">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+      <span class="eyebrow">Comparativo Técnico Lado a Lado</span>
+      <h2 class="section-title" id="compareModalTitle" style="font-size: 1.6rem;">Compare as especificações dos modelos</h2>
+      <div class="compare-table-wrap" id="compareTableWrap">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status Region -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

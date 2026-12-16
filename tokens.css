@@ -1,0 +1,106 @@
+/* ==========================================================================
+   IDEIA GLASS — DESIGN TOKENS ARCHITECTURE
+   Inspired by: Open Props (scales), IBM Carbon (grid & type rhythm),
+   Shadcn/ui (semantic surface/foreground tokens) & Material 3 (state layers).
+   WCAG 2.2 AA/AAA verified contrast pairs.
+   ========================================================================== */
+
+:root {
+  /* Brand Palette — Preserving Ideia Glass DNA (#FFCB04 + Obsidian) */
+  --brand-yellow: #ffcb04;
+  --brand-yellow-hover: #f2be00;
+  --brand-yellow-soft: rgba(255, 203, 4, 0.14);
+  --brand-yellow-border: rgba(255, 203, 4, 0.45);
+  --brand-ink-on-yellow: #0d0e10; /* 14.3:1 AAA contrast */
+
+  /* Semantic Surfaces (Shadcn / Carbon Light Architectural Canvas) */
+  --bg-canvas: #fafaf8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f1ed;
+  --bg-muted: #e8e6e0;
+  --bg-inverse: #0e1012;
+  --bg-inverse-elevated: #171a1e;
+  --bg-inverse-card: #1f2329;
+
+  /* Foreground Hierarchy (WCAG AA/AAA verified on --bg-canvas & --bg-surface) */
+  --fg-primary: #0e1012;      /* 18.8:1 */
+  --fg-secondary: #373c44;    /* 11.1:1 */
+  --fg-muted: #5a616d;        /* 6.1:1 AA+ */
+  --fg-inverse: #fafaf8;      /* 18.8:1 on --bg-inverse */
+  --fg-inverse-muted: #b4bac4;/* 9.6:1 on --bg-inverse */
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(14, 16, 18, 0.09);
+  --border-default: rgba(14, 16, 18, 0.16);
+  --border-strong: rgba(14, 16, 18, 0.3);
+  --border-inverse: rgba(250, 250, 248, 0.14);
+
+  /* Semantic Status (Accessible dark variants for text) */
+  --status-success: #166534;
+  --status-success-bg: #dcfce7;
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fee2e2;
+  --status-info: #075985;
+  --status-info-bg: #e0f2fe;
+
+  /* Metallic Finish Swatches (Real Ideia Glass Finishes) */
+  --swatch-preto: linear-gradient(135deg, #27292e, #0c0d0f);
+  --swatch-preto-fosco: linear-gradient(135deg, #3c4047, #1c1e22);
+  --swatch-dourado: linear-gradient(135deg, #f3d478, #b58425);
+  --swatch-cromado: linear-gradient(135deg, #f4f6f8, #9ca3af 55%, #e5e7eb);
+  --swatch-rose: linear-gradient(135deg, #e7b7a3, #b27660);
+  --swatch-branco: linear-gradient(135deg, #ffffff, #e5e7eb);
+  --swatch-escovado: linear-gradient(135deg, #cfd4dc, #7e8692);
+  --swatch-madeira: linear-gradient(135deg, #b57b4a, #6c4120);
+
+  /* Typography Scale (IBM Carbon / Fluid Clamp) */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: clamp(1.75rem, 3.6vw, 2.5rem);
+  --text-3xl: clamp(2.15rem, 5.2vw, 3.75rem);
+
+  /* Spacing Scale (8px / 4px Open Props & Carbon Rhythm) */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-20: 5rem;    /* 80px */
+  --space-24: 6rem;    /* 96px */
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation Shadows (Open Props style layered shadows) */
+  --shadow-xs: 0 1px 2px rgba(14, 16, 18, 0.05);
+  --shadow-sm: 0 4px 12px rgba(14, 16, 18, 0.06), 0 1px 2px rgba(14, 16, 18, 0.04);
+  --shadow-md: 0 12px 30px rgba(14, 16, 18, 0.09), 0 2px 6px rgba(14, 16, 18, 0.05);
+  --shadow-lg: 0 24px 56px rgba(14, 16, 18, 0.16), 0 6px 16px rgba(14, 16, 18, 0.08);
+
+  /* Motion & Focus Rings (Material 3 + A11Y) */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 460ms;
+  --focus-ring: 0 0 0 2px var(--bg-surface), 0 0 0 4px #0e1012;
+  --focus-ring-inverse: 0 0 0 2px var(--bg-inverse), 0 0 0 4px var(--brand-yellow);
+
+  --container-max: 1240px;
+  --header-h: 74px;
+}
